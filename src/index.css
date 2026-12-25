@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: "Fraunces", "Noto Sans Thai", Georgia, serif;
+  --font-sans: "DM Sans", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --bg-cosmos: #0b1026;
+  --surface-realm: #141a3b;
+  --surface-elevated: #1c2452;
+  --border-arcane: #2f3870;
+  --gold: #f5c451;
+  --gold-deep: #d49b2a;
+  --violet: #a78bfa;
+  --ink-light: #f1f0fa;
+  --ink-muted: #b2b5d6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-cosmos);
+    color: var(--ink-light);
+    color-scheme: dark;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(109, 40, 217, 0.28), transparent),
+      radial-gradient(ellipse 60% 45% at 88% 12%, rgba(37, 99, 235, 0.18), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes float-up-fade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40px) scale(0.98);
+  }
+}
+
+@keyframes realm-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes boss-hit {
+  0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+  20% { transform: translateX(-10px) scale(0.97); filter: brightness(1.65); }
+  45% { transform: translateX(9px) scale(0.98); filter: brightness(1.4); }
+  70% { transform: translateX(-5px) scale(1); filter: brightness(1.15); }
+}
+
+@keyframes player-hurt {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  55% { transform: translateX(8px); }
+  80% { transform: translateX(-4px); }
+}
+
+@keyframes gold-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.animate-float-score {
+  animation: float-up-fade 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-realm-enter {
+  animation: realm-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-boss-hit {
+  animation: boss-hit 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-player-hurt {
+  animation: player-hurt 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.animate-gold-shimmer {
+  animation: gold-shimmer 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-score,
+  .animate-realm-enter,
+  .animate-boss-hit,
+  .animate-player-hurt,
+  .animate-gold-shimmer {
+    animation: none !important;
+    transition: none !important;
+  }
+}
